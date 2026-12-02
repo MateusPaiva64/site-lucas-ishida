@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fc">
+<meta name="format-detection" content="telephone=no">
+<title>Lucas Ishida — Fotografia de animais</title>
+<link rel="preload" as="image" href="img/hero1.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Para trocar uma foto: substitua o arquivo dela na pasta img/ (ou mude o data-img do elemento) -->
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bar" id="bar"></div>
+<div id="tr" aria-hidden="true"></div>
+<nav class="glass" aria-label="Principal">
+  <a class="brand" href="#topo" aria-label="Lucas Ishida, início"><svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path class="fl" fill="currentColor" fill-rule="evenodd" stroke="none" opacity=".92" d="M4 32a28 28 0 1 0 56 0a28 28 0 1 0-56 0ZM32 12 49.32 22 49.32 42 32 52 14.68 42 14.68 22Z"/><path class="bl" d="M32 4 49.32 22M56.25 18 49.32 42M56.25 46 32 52M32 60 14.68 42M7.75 46 14.68 22M7.75 18 32 12"/><path class="hx" d="M32 12 49.32 22 49.32 42 32 52 14.68 42 14.68 22Z"/><g class="eye"><path d="M21.5 32C26 25.5 38 25.5 42.5 32 38 38.5 26 38.5 21.5 32Z"/><ellipse class="pu" cx="32" cy="32" rx="1.9" ry="3.8"/><circle class="hl" cx="32.8" cy="30.6" r=".9"/></g></svg><strong>Lucas Ishida</strong></a>
+  <ul>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="slides" aria-hidden="true">
+    <div class="slide on"><div class="im" style="--img:url('img/hero1.webp');--pos:72% 60%"></div></div>
+    <div class="slide"><div class="im" data-img="img/hero2.webp" style="--pos:100% 34%"></div></div>
+    <div class="slide"><div class="im" data-img="img/hero3.webp" style="--pos:90% 70%"></div></div>
+    <div class="slide"><div class="im" data-img="img/hero4.webp" style="--pos:89% 62%"></div></div>
+    <div class="slide"><div class="im" data-img="img/hero5.webp" style="--pos:center 24%"></div></div>
+  </div>
+  <div class="glow"></div>
+  <div class="hero-in">
+    <svg class="mark big draw" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ln" pathLength="1" cx="32" cy="32" r="28"/><path class="fl" fill="currentColor" fill-rule="evenodd" stroke="none" opacity=".92" d="M4 32a28 28 0 1 0 56 0a28 28 0 1 0-56 0ZM32 12 49.32 22 49.32 42 32 52 14.68 42 14.68 22Z"/><path class="ln bl" pathLength="1" style="--d:.6s" d="M32 4 49.32 22M56.25 18 49.32 42M56.25 46 32 52M32 60 14.68 42M7.75 46 14.68 22M7.75 18 32 12"/><path class="ln hx" pathLength="1" style="--d:.9s" d="M32 12 49.32 22 49.32 42 32 52 14.68 42 14.68 22Z"/><g class="eye"><path class="ln" pathLength="1" style="--d:1.2s" d="M21.5 32C26 25.5 38 25.5 42.5 32 38 38.5 26 38.5 21.5 32Z"/><ellipse class="pu" cx="32" cy="32" rx="1.9" ry="3.8"/><circle class="hl" style="animation-delay:2s" cx="32.8" cy="30.6" r=".9"/></g></svg>
+    <h1>Lucas Ishida</h1>
+    <p>Fotografia profissional de animais.<span class="dyn" id="dynHero">Cada um tem uma história.</span></p>
+    <a class="cta glass fx" href="#portfolio">Ver portfólio</a>
+  </div>
+  <div class="dots" role="group" aria-label="Fotos da capa"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button><button aria-label="Foto 4"></button><button aria-label="Foto 5"></button></div>
+</header>
+
+<section>
+  <p class="statement" id="statement">Paciência, luz natural e o instante exato em que o olhar do animal encontra a lente.</p>
+</section>
+
+<div class="stage" id="stage">
+  <div class="stage-in">
+    <i class="sglow" aria-hidden="true"></i><i class="sveil" aria-hidden="true"></i>
+    <div class="photo b" data-img="img/stage.webp" style="--pos:center 42%"></div>
+    <div class="cap glass">
+      <h3>Presença em cada detalhe</h3>
+      <p>Pelos, penas e olhares, com a nitidez que cada um merece.</p>
+    </div>
+  </div>
+</div>
+
+<section id="portfolio">
+  <div class="wrap">
+    <h2 class="rv">Portfólio.</h2>
+    <p class="lead rv">Uma seleção dos trabalhos mais recentes. Segure uma foto para ampliar.</p>
+    <div class="grid"><div class="gclip" aria-hidden="true"><i class="gglow"></i></div>
+      <figure class="photo a g1 rv" data-img="img/p1.webp" style="--pos:center 43%"></figure>
+      <figure class="photo c g2 rv" data-img="img/p2.webp" style="--pos:center 34%"></figure>
+      <figure class="photo d g3 rv" data-img="img/p3.webp" style="--pos:center 53%"></figure>
+      <figure class="photo b g4 rv" data-img="img/p4.webp" style="--pos:15% 80%"></figure>
+      <figure class="photo c g5 rv" data-img="img/p5.webp" style="--pos:0% 60%"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="galwrap" id="galWrap" role="region" aria-label="Todas as fotos"><div class="gclip" aria-hidden="true"><i class="gglow"></i></div>
+  <div class="gal" id="gal">
+    <div class="photo b" data-gimg="img/g01.webp" data-r="1.4990" style="aspect-ratio:1000/1499"></div>
+    <div class="photo c" data-gimg="img/g02.webp" data-r="0.6662" style="aspect-ratio:1300/866"></div>
+    <div class="photo d" data-gimg="img/g03.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo a" data-gimg="img/g04.webp" data-r="0.6662" style="aspect-ratio:1300/866"></div>
+    <div class="photo b" data-gimg="img/g05.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo c" data-gimg="img/g06.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo d" data-gimg="img/g07.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo a" data-gimg="img/g08.webp" data-r="1.4990" style="aspect-ratio:1000/1499"></div>
+    <div class="photo b" data-gimg="img/g09.webp" data-r="1.7778" style="aspect-ratio:900/1600"></div>
+    <div class="photo c" data-gimg="img/g10.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo d" data-gimg="img/g11.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo a" data-gimg="img/g12.webp" data-r="0.6662" style="aspect-ratio:1300/866"></div>
+    <div class="photo b" data-gimg="img/g13.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo c" data-gimg="img/g14.webp" data-r="1.4990" style="aspect-ratio:1000/1499"></div>
+    <div class="photo d" data-gimg="img/g15.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo a" data-gimg="img/g16.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+    <div class="photo b" data-gimg="img/g17.webp" data-r="1.5000" style="aspect-ratio:1000/1500"></div>
+  </div>
+</div>
+
+<div class="after" id="after">
+<div class="morebar rv">
+  <button class="more fx" id="moreBtn" type="button" aria-expanded="false" aria-controls="galWrap"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="lbl"><span class="l1">Ver todas as fotos</span><span class="l2" aria-hidden="true">Minimizar</span></span></button>
+</div>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="pframe rv"><div class="photo d" data-img="img/lucas.webp" style="--pos:40% 32%"></div><i class="pback" aria-hidden="true"></i></div>
+    <div class="rv">
+      <h2>Sobre o <span class="nm" tabindex="0">Lucas<i class="dot" aria-hidden="true"></i></span></h2>
+      <p class="bio glass" id="bio">A fotografia é uma forma de expressar minha admiração pelo mundo animal e pela natureza. Estudante de Medicina Veterinária, tenho um interesse especial pelos animais, seus comportamentos e pelos diferentes ambientes em que vivem. Meu trabalho reúne registros de cães, aves e animais ligados à vida no campo e à natureza.</p>
+      <div class="facts">
+        <div class="glass"><b><span data-n="5">5</span>+</b><small>anos de experiência</small></div>
+        <div class="glass"><b><span data-n="100">100</span>+</b><small>ensaios realizados</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="box glass rv">
+    <h2>Vamos fotografar?</h2>
+    <p><span class="dyn" id="dynContact">Conte sobre o seu animal e escolha uma data.</span></p>
+    <div class="actions"><a class="btn wa" href="https://wa.me/5511972661777" target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn wa" href="https://www.instagram.com/ishida.frame/" target="_blank" rel="noopener">Instagram</a><a class="btn alt" href="mailto:contato@exemplo.com">contato@exemplo.com</a></div>
+  </div>
+</section>
+
+<footer>© 2026 Lucas Ishida. Todos os direitos reservados.<br><a href="mailto:contato@exemplo.com">contato@exemplo.com</a> &nbsp;&nbsp; <a href="https://wa.me/5511972661777" target="_blank" rel="noopener">WhatsApp</a> &nbsp;&nbsp; <a href="https://www.instagram.com/ishida.frame/" target="_blank" rel="noopener">Instagram</a></footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><div class="lb-bg"></div><div class="lb-sh"></div><div class="lb-img"></div><div class="lb-hint glass">Toque para fechar</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
