@@ -172,7 +172,7 @@
   document.querySelectorAll('.fx,nav li a').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
 
-/* Segurar para ampliar: a foto cresce do lugar onde está até o centro, usando só transform e recorte */
+/* Tocar para ampliar: a foto cresce do lugar onde está até o centro, usando só transform e recorte */
 (function(){
   var lb=document.getElementById('lb'),box=lb.querySelector('.lb-img'),sh=lb.querySelector('.lb-sh');
   var cur=null,timer=null,pressEl=null,sx=0,sy=0,openedAt=0,cache={},info=null;
@@ -253,10 +253,15 @@
     el.style.transition='transform .45s cubic-bezier(.22,.61,.36,1)';
     el.style.transform='scale(.965)';
     ratioOf(src(el),function(){});
-    timer=setTimeout(function(){var t=pressEl;timer=null;if(t)open(t)},450);
   });
-  document.addEventListener('pointermove',function(e){if(timer&&Math.hypot(e.clientX-sx,e.clientY-sy)>12)cancel()});
-  ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){if(timer)cancel()})});
+  /* basta um toque/clique: abre ao soltar, a menos que tenha sido um arrasto ou rolagem */
+  document.addEventListener('pointermove',function(e){if(pressEl&&Math.hypot(e.clientX-sx,e.clientY-sy)>12)cancel()});
+  document.addEventListener('pointerup',function(e){
+    var t=pressEl;if(!t||lb.classList.contains('on'))return;
+    if(Math.hypot(e.clientX-sx,e.clientY-sy)>12){cancel();return}
+    open(t);
+  });
+  document.addEventListener('pointercancel',cancel);
   document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest(SEL))e.preventDefault()});
   lb.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
