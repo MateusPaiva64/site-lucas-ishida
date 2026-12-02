@@ -525,18 +525,18 @@
     if(a===90){gx=e.beta;gy=-e.gamma}else if(a===270||a===-90){gx=-e.beta;gy=e.gamma}
     if(!got){bg=gx;bb=gy;got=true}
     /* o "ponto neutro" acompanha devagar: o efeito reage ao movimento, não à posição parada */
-    bg+=(gx-bg)*.006;bb+=(gy-bb)*.006;
-    rawX=clamp((gx-bg)/15);rawY=clamp((gy-bb)/15);
+    bg+=(gx-bg)*.004;bb+=(gy-bb)*.004;
+    rawX=clamp((gx-bg)/6);rawY=clamp((gy-bb)/6);
     if(!raf)raf=requestAnimationFrame(step);
   }
   function put(k){
     var o=t[k];
     if(k==='f'){var st=f.style;
-      st.setProperty('--rx',(-o.y*10).toFixed(2)+'deg');st.setProperty('--ry',(o.x*12).toFixed(2)+'deg');
-      st.setProperty('--bx',(-o.x*22).toFixed(1)+'px');st.setProperty('--by',(-o.y*16).toFixed(1)+'px');
+      st.setProperty('--rx',(-o.y*17).toFixed(2)+'deg');st.setProperty('--ry',(o.x*20).toFixed(2)+'deg');
+      st.setProperty('--bx',(-o.x*34).toFixed(1)+'px');st.setProperty('--by',(-o.y*26).toFixed(1)+'px');
       st.setProperty('--gx',(o.x*90).toFixed(0)+'px');st.setProperty('--gy',(o.y*90).toFixed(0)+'px')}
     else{var s2=b.style,w=b.offsetWidth,h=b.offsetHeight;
-      s2.setProperty('--rx',(-o.y*3.2).toFixed(2)+'deg');s2.setProperty('--ry',(o.x*4.5).toFixed(2)+'deg');
+      s2.setProperty('--rx',(-o.y*6).toFixed(2)+'deg');s2.setProperty('--ry',(o.x*8).toFixed(2)+'deg');
       s2.setProperty('--px',o.x.toFixed(3));s2.setProperty('--py',o.y.toFixed(3));
       s2.setProperty('--sx',((o.x+1)/2*w).toFixed(0)+'px');s2.setProperty('--sy',((o.y+1)/2*h).toFixed(0)+'px')}
   }
@@ -545,7 +545,7 @@
     ['f','b'].forEach(function(k){
       var el=k==='f'?f:b,o=t[k];if(!el)return;
       var tx=o.on?rawX:0,ty=o.on?rawY:0;
-      o.x+=(tx-o.x)*.12;o.y+=(ty-o.y)*.12;
+      o.x+=(tx-o.x)*.2;o.y+=(ty-o.y)*.2;
       if(Math.abs(tx-o.x)>.002||Math.abs(ty-o.y)>.002||o.on){again=true;put(k)}
       else if(o.x||o.y){o.x=o.y=0;put(k)}
     });
