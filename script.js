@@ -513,7 +513,7 @@
 /* celular: o giroscópio faz o papel do mouse (foto 3D do Sobre e cartão de Contato) */
 (function(){
   if(!('DeviceOrientationEvent' in window))return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(hover:hover)').matches)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   var f=document.querySelector('.pframe'),b=document.querySelector('.contact .box');
   if(!f&&!b)return;
   var t={f:{nx:0,ny:0,on:false,x:0,y:0},b:{nx:0,ny:0,on:false,x:0,y:0}};
@@ -525,8 +525,8 @@
     if(a===90){gx=e.beta;gy=-e.gamma}else if(a===270||a===-90){gx=-e.beta;gy=e.gamma}
     if(!got){bg=gx;bb=gy;got=true}
     /* o "ponto neutro" acompanha devagar: o efeito reage ao movimento, não à posição parada */
-    bg+=(gx-bg)*.012;bb+=(gy-bb)*.012;
-    rawX=clamp((gx-bg)/22);rawY=clamp((gy-bb)/22);
+    bg+=(gx-bg)*.006;bb+=(gy-bb)*.006;
+    rawX=clamp((gx-bg)/15);rawY=clamp((gy-bb)/15);
     if(!raf)raf=requestAnimationFrame(step);
   }
   function put(k){
@@ -567,13 +567,15 @@
     document.addEventListener('visibilitychange',function(){live=!document.hidden;if(live&&!raf)raf=requestAnimationFrame(step)});
   }
   var D=window.DeviceOrientationEvent;
+  /* já fica ouvindo: no Android os dados chegam direto; no iPhone só depois da permissão */
+  start();
   if(typeof D.requestPermission==='function'){
-    /* iPhone/iPad: o Safari só libera o giroscópio depois de um toque e da permissão do usuário */
-    var asked=false;
+    /* iPhone/iPad: o Safari só pede a permissão num toque de verdade (rolar a tela não vale) */
     function ask(){
-      if(asked)return;asked=true;
-      D.requestPermission().then(function(r){if(r==='granted')start()}).catch(function(){});
+      D.requestPermission().then(function(r){
+        if(r==='granted'||r==='denied')document.removeEventListener('click',ask,true);
+      }).catch(function(){});
     }
-    addEventListener('touchend',ask,{once:true,passive:true});
-  }else start();
+    document.addEventListener('click',ask,true);
+  }
 })();
