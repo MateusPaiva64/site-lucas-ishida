@@ -509,3 +509,71 @@
     else if(y<30&&away){away=false;els.forEach(function(e){if(!e)return;e.style.animation='none';void e.offsetWidth;e.style.animation=''})}
   },{passive:true});
 })();
+
+/* celular: o giroscópio faz o papel do mouse (foto 3D do Sobre e cartão de Contato) */
+(function(){
+  if(!('DeviceOrientationEvent' in window))return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(hover:hover)').matches)return;
+  var f=document.querySelector('.pframe'),b=document.querySelector('.contact .box');
+  if(!f&&!b)return;
+  var t={f:{nx:0,ny:0,on:false,x:0,y:0},b:{nx:0,ny:0,on:false,x:0,y:0}};
+  var bg=null,bb=null,raf=0,live=false,rawX=0,rawY=0,got=false;
+  function clamp(v){return Math.max(-1,Math.min(1,v))}
+  function onOri(e){
+    if(e.gamma==null||e.beta==null)return;
+    var a=(screen.orientation&&screen.orientation.angle)||0,gx=e.gamma,gy=e.beta;
+    if(a===90){gx=e.beta;gy=-e.gamma}else if(a===270||a===-90){gx=-e.beta;gy=e.gamma}
+    if(!got){bg=gx;bb=gy;got=true}
+    /* o "ponto neutro" acompanha devagar: o efeito reage ao movimento, não à posição parada */
+    bg+=(gx-bg)*.012;bb+=(gy-bb)*.012;
+    rawX=clamp((gx-bg)/22);rawY=clamp((gy-bb)/22);
+    if(!raf)raf=requestAnimationFrame(step);
+  }
+  function put(k){
+    var o=t[k];
+    if(k==='f'){var st=f.style;
+      st.setProperty('--rx',(-o.y*10).toFixed(2)+'deg');st.setProperty('--ry',(o.x*12).toFixed(2)+'deg');
+      st.setProperty('--bx',(-o.x*22).toFixed(1)+'px');st.setProperty('--by',(-o.y*16).toFixed(1)+'px');
+      st.setProperty('--gx',(o.x*90).toFixed(0)+'px');st.setProperty('--gy',(o.y*90).toFixed(0)+'px')}
+    else{var s2=b.style,w=b.offsetWidth,h=b.offsetHeight;
+      s2.setProperty('--rx',(-o.y*3.2).toFixed(2)+'deg');s2.setProperty('--ry',(o.x*4.5).toFixed(2)+'deg');
+      s2.setProperty('--px',o.x.toFixed(3));s2.setProperty('--py',o.y.toFixed(3));
+      s2.setProperty('--sx',((o.x+1)/2*w).toFixed(0)+'px');s2.setProperty('--sy',((o.y+1)/2*h).toFixed(0)+'px')}
+  }
+  function step(){
+    raf=0;var again=false;
+    ['f','b'].forEach(function(k){
+      var el=k==='f'?f:b,o=t[k];if(!el)return;
+      var tx=o.on?rawX:0,ty=o.on?rawY:0;
+      o.x+=(tx-o.x)*.12;o.y+=(ty-o.y)*.12;
+      if(Math.abs(tx-o.x)>.002||Math.abs(ty-o.y)>.002||o.on){again=true;put(k)}
+      else if(o.x||o.y){o.x=o.y=0;put(k)}
+    });
+    if(again&&live)raf=requestAnimationFrame(step);
+  }
+  function watch(k,el,cls){
+    if(!el)return;
+    new IntersectionObserver(function(en){
+      var on=en[0].isIntersecting&&en[0].intersectionRatio>.35,o=t[k];
+      if(on&&!o.on){el.classList.remove('rest');el.classList.add(cls)}
+      if(!on&&o.on){el.classList.remove(cls);el.classList.add('rest')}
+      o.on=on;if(!raf)raf=requestAnimationFrame(step);
+    },{threshold:[0,.35,.6]}).observe(el);
+  }
+  function start(){
+    if(live)return;live=true;
+    addEventListener('deviceorientation',onOri,{passive:true});
+    watch('f',f&&f.querySelector('.photo')&&f,'tilt');watch('b',b,'hot');
+    document.addEventListener('visibilitychange',function(){live=!document.hidden;if(live&&!raf)raf=requestAnimationFrame(step)});
+  }
+  var D=window.DeviceOrientationEvent;
+  if(typeof D.requestPermission==='function'){
+    /* iPhone/iPad: o Safari só libera o giroscópio depois de um toque e da permissão do usuário */
+    var asked=false;
+    function ask(){
+      if(asked)return;asked=true;
+      D.requestPermission().then(function(r){if(r==='granted')start()}).catch(function(){});
+    }
+    addEventListener('touchend',ask,{once:true,passive:true});
+  }else start();
+})();
