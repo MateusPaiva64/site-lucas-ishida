@@ -1,3 +1,4 @@
+
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=document.documentElement;
@@ -172,6 +173,7 @@
   document.querySelectorAll('.fx,nav li a').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
 
+
 /* Tocar para ampliar: a foto cresce do lugar onde está até o centro, usando só transform e recorte */
 (function(){
   var lb=document.getElementById('lb'),box=lb.querySelector('.lb-img'),sh=lb.querySelector('.lb-sh');
@@ -268,6 +270,7 @@
   addEventListener('resize',function(){if(cur){var el=cur;cur=null;finish(el)}});
 })();
 
+
 /* Galeria: o botão abre o restante das fotos (só transform e recorte, sem recalcular o layout a cada quadro) */
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -355,6 +358,7 @@
   btn.addEventListener('animationend',function(){btn.classList.remove('pulse')});
 })();
 
+
 (function(){
   var nm=document.querySelector('.nm'),fs=document.querySelectorAll('.facts [data-n]');
   if(nm){nm.addEventListener('touchstart',function(){nm.classList.add('on');setTimeout(function(){nm.classList.remove('on')},1400)},{passive:true})}
@@ -368,6 +372,7 @@
   fs.forEach(function(e){io.observe(e)});
 })();
 
+
 (function(){
   var p=document.getElementById('bio');if(!p)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
@@ -380,6 +385,7 @@
   },{threshold:[0,.5]});
   io.observe(p);
 })();
+
 
 (function(){
   var f=document.querySelector('.pframe');if(!f)return;
@@ -398,6 +404,7 @@
   ph.addEventListener('pointerdown',function(){f.classList.remove('tilt');f.classList.add('rest');reset()});
   window.addEventListener('scroll',function(){if(r)r=ph.getBoundingClientRect()},{passive:true});
 })();
+
 
 /* menu: cada botão leva até a seção com uma viagem de rolagem diferente */
 (function(){
@@ -440,6 +447,7 @@
   });
 })();
 
+
 /* contato: o cartão acompanha o mouse (inclinação leve, luz que segue e texto em camadas) */
 (function(){
   var b=document.querySelector('.contact .box');if(!b)return;
@@ -458,6 +466,7 @@
   addEventListener('scroll',function(){if(r)r=b.getBoundingClientRect()},{passive:true});
 })();
 
+
 /* portfólio e galeria: uma névoa verde bem leve acompanha o mouse por trás das fotos */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;
@@ -465,13 +474,18 @@
     if(!g)return;
     var r=null,raf=0,x=0,y=0;
     function put(){raf=0;g.style.setProperty('--gx',x.toFixed(0)+'px');g.style.setProperty('--gy',y.toFixed(0)+'px')}
-    g.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;r=g.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;put();g.classList.add('lit')});
-    g.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||!r)return;x=e.clientX-r.left;y=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(put)});
-    g.addEventListener('pointerleave',function(){r=null;g.classList.remove('lit')});
+    var off=0;
+    function on(){if(off){clearTimeout(off);off=0}g.classList.add('lit')}
+    function fade(){if(!off)off=setTimeout(function(){off=0;g.classList.remove('lit')},140)}
+    function hit(e){return !!(e.target.closest&&e.target.closest('.photo'))}
+    g.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;r=g.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;put();if(hit(e))on()});
+    g.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||!r)return;x=e.clientX-r.left;y=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(put);if(hit(e))on();else fade()});
+    g.addEventListener('pointerleave',function(){r=null;fade()});
     addEventListener('scroll',function(){if(r)r=g.getBoundingClientRect()},{passive:true});
   }
   glow(document.querySelector('.grid'));glow(document.getElementById('galWrap'));
 })();
+
 
 /* frases dinâmicas: um pequeno repertório que troca com suavidade */
 (function(){
@@ -509,6 +523,7 @@
     else if(y<30&&away){away=false;els.forEach(function(e){if(!e)return;e.style.animation='none';void e.offsetWidth;e.style.animation=''})}
   },{passive:true});
 })();
+
 
 /* celular: o giroscópio faz o papel do mouse (foto 3D do Sobre e cartão de Contato) */
 (function(){

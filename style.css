@@ -1,3 +1,4 @@
+
 :root{--bg:#f4f7fc;--fg:#1d1d1f;--mut:#6e6e73;--glass:rgba(255,255,255,.5);--line:rgba(0,0,0,.08);--ease:cubic-bezier(.22,.61,.36,1);--sheet:cubic-bezier(.32,.72,0,1);--acc:#8bdcb6;--acct:#1f8f5f;color-scheme:light;box-sizing:border-box}
 *{box-sizing:border-box;margin:0}
 html{-webkit-tap-highlight-color:transparent;overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
